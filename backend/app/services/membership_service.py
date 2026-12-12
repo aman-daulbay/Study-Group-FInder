@@ -51,14 +51,21 @@ def join(db: Session, group_id: int, user: User) -> MembershipOut:
 
 
 def leave(db: Session, group_id: int, user: User) -> None:
-    group = get_group_or_404(db, group_id)
-    if group.organiser_id == user.id:
-        raise Conflict("Organiser cannot leave the group; delete it instead")
-    row = _own_row(db, group_id, user.id)
-    if row is None or row.status not in ACTIVE:
-        raise Conflict("You are not an active member of this group")
-    row.status = "left"
-    db.commit()
+    # Same lock order as _decide (group, then membership) so leave and approve cannot interleave or deadlock.
+    group = get_group_or_404(db, group_id, lock=True)
+    try:
+        if group.organiser_id == user.id:
+            raise Conflict("Organiser cannot leave the group; delete it instead")
+        row = db.scalar(
+            select(Membership).where(Membership.group_id == group_id, Membership.user_id == user.id).with_for_update()
+        )
+        if row is None or row.status not in ACTIVE:
+            raise Conflict("You are not an active member of this group")
+        row.status = "left"
+        db.commit()
+    except Exception:
+        db.rollback()  # release the locks
+        raise
 
 
 def list_members(db: Session, group_id: int, user: User) -> list[MembershipOut]:
@@ -94,7 +101,11 @@ def _decide(db: Session, group_id: int, membership_id: int, user: User, new_stat
         # Organiser check first, so non-organisers cannot probe which request ids exist.
         require_organiser(group, user)
         # Must belong to the group in the path; otherwise 404 (does not reveal it exists).
-        m = db.scalar(select(Membership).where(Membership.id == membership_id, Membership.group_id == group_id))
+        m = db.scalar(
+            select(Membership)
+            .where(Membership.id == membership_id, Membership.group_id == group_id)
+            .with_for_update()
+        )
         if m is None:
             raise NotFound("Request not found")
         if m.status != "pending":

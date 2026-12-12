@@ -60,8 +60,9 @@ export function queryParam(name) {
 // Show a success message passed through ?done=... after a redirect, then drop it from the URL.
 export function flashFromQuery(messages) {
   const params = new URLSearchParams(location.search);
-  const text = messages[params.get('done')];
-  if (!text) return;
+  const key = params.get('done');
+  if (!key || !Object.hasOwn(messages, key)) return; // ignore keys like "constructor"
+  const text = messages[key];
   announce(text, 'success');
   params.delete('done');
   const query = params.toString();
@@ -77,7 +78,7 @@ const STATUS_LABELS = {
 
 export function statusLabel(group) {
   if (group.is_organiser) return 'Organiser';
-  return STATUS_LABELS[group.my_status] || '';
+  return Object.hasOwn(STATUS_LABELS, group.my_status) ? STATUS_LABELS[group.my_status] : '';
 }
 
 export const isFull = (group) => group.approved_count >= group.capacity;

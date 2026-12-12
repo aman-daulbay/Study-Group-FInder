@@ -1,13 +1,15 @@
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, Request, status
+from fastapi import Depends, HTTPException, Path, Request, status
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
-from app.core.security import decode_access_token
+from app.core.security import MAX_ID, decode_access_token
 from app.models import User
 
 DbSession = Annotated[Session, Depends(get_db)]
+# Path ids are PostgreSQL INTEGER; out-of-range values are 422 instead of a DB overflow (500).
+Id = Annotated[int, Path(ge=1, le=MAX_ID)]
 
 
 def _unauthorized(detail: str) -> HTTPException:

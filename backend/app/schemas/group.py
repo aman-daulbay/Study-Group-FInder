@@ -2,12 +2,12 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from app.schemas.common import UtcDatetime
+from app.schemas.common import NoNul, UtcDatetime
 from app.schemas.user import UserPublic
 
-Title = Annotated[str, StringConstraints(min_length=3, max_length=100)]
-Subject = Annotated[str, StringConstraints(min_length=2, max_length=50)]
-Description = Annotated[str, StringConstraints(max_length=1000)]
+Title = Annotated[str, StringConstraints(min_length=3, max_length=100), NoNul]
+Subject = Annotated[str, StringConstraints(min_length=2, max_length=50), NoNul]
+Description = Annotated[str, StringConstraints(max_length=1000), NoNul]
 Capacity = Annotated[int, Field(ge=2, le=50)]
 
 

@@ -1,10 +1,22 @@
+import unicodedata
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, EmailStr, StringConstraints, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, StringConstraints, field_validator
 
+from app.schemas.common import NoNul
 from app.schemas.user import UserLoginInfo
 
 Password = Annotated[str, StringConstraints(strip_whitespace=False, min_length=8, max_length=128)]
+
+
+def _has_visible_char(value: str) -> str:
+    # Blocks names made only of spaces, zero-width or other control/format characters (category C*).
+    if not any(not c.isspace() and not unicodedata.category(c).startswith("C") for c in value):
+        raise ValueError("Display name must contain a visible character")
+    return value
+
+
+DisplayName = Annotated[str, StringConstraints(min_length=2, max_length=50), NoNul, AfterValidator(_has_visible_char)]
 
 
 class _EmailIn(BaseModel):
@@ -22,7 +34,7 @@ class _EmailIn(BaseModel):
 
 class RegisterIn(_EmailIn):
     password: Password
-    display_name: Annotated[str, StringConstraints(min_length=2, max_length=50)]
+    display_name: DisplayName
 
 
 class LoginIn(_EmailIn):
