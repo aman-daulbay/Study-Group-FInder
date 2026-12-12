@@ -14,7 +14,7 @@ logger = logging.getLogger("app")
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 
-app = FastAPI(title="Study Group Finder")
+app = FastAPI(title="Study Group Finder", redoc_url=None)  # /redoc needs a CDN script blocked by our CSP
 
 api = APIRouter(prefix="/api")
 for module in (auth, groups, memberships, me):
