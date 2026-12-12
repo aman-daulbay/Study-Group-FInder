@@ -1,6 +1,6 @@
 import { api } from './api.js';
 import { setToken } from './auth.js';
-import { announce, withBusy, flashFromQuery } from './ui.js';
+import { announce, markInvalid, withBusy, flashFromQuery } from './ui.js';
 
 flashFromQuery({
   loggedout: 'You are logged out.',
@@ -12,6 +12,7 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const button = form.querySelector('button[type="submit"]');
   announce('');
+  markInvalid(form, null);
   try {
     await withBusy(button, async () => {
       const data = await api('/auth/login', {
@@ -23,5 +24,6 @@ form.addEventListener('submit', async (event) => {
     });
   } catch (error) {
     announce(error.message, 'error');
+    markInvalid(form, error);
   }
 });

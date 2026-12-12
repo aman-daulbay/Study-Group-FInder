@@ -1,6 +1,6 @@
 import { api } from './api.js';
 import { requireAuth } from './auth.js';
-import { announce, setState, clearState, withBusy, queryParam } from './ui.js';
+import { announce, markInvalid, setState, clearState, withBusy, queryParam } from './ui.js';
 
 if (requireAuth()) {
   const id = queryParam('id');
@@ -42,6 +42,7 @@ if (requireAuth()) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     announce('');
+    markInvalid(form, null);
     const body = {
       title: form.title.value.trim(),
       subject: form.subject.value.trim(),
@@ -57,6 +58,7 @@ if (requireAuth()) {
       });
     } catch (error) {
       announce(error.message, 'error');
+      markInvalid(form, error);
     }
   });
 }

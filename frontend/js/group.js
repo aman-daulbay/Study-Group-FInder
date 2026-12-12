@@ -99,7 +99,8 @@ if (requireAuth()) {
     actions.append(actionButton('Request to join', 'primary', join));
   }
 
-  async function run(button, fn, successText) {
+  // loadGroup() rebuilds the buttons, so focus moves to a stable heading afterwards.
+  async function run(button, fn, successText, focusTarget = 'group-title') {
     announce('');
     try {
       await withBusy(button, fn);
@@ -109,6 +110,8 @@ if (requireAuth()) {
       announce(error.message, 'error');
       if (error.status === 409) await loadGroup(); // state changed elsewhere; show the current one
     }
+    const target = document.getElementById(focusTarget);
+    if (!button.isConnected && target && !target.closest('[hidden]')) target.focus();
   }
 
   const join = (button) => run(button, () => api(`${base}/join`, { method: 'POST' }),
@@ -164,9 +167,9 @@ if (requireAuth()) {
     const name = request.user.display_name;
     const path = `${base}/requests/${encodeURIComponent(request.id)}`;
     const approve = actionButton('Approve', 'primary', (b) =>
-      run(b, () => api(`${path}/approve`, { method: 'POST' }), `${name} approved.`));
+      run(b, () => api(`${path}/approve`, { method: 'POST' }), `${name} approved.`, 'requests-heading'));
     const reject = actionButton('Reject', 'secondary', (b) =>
-      run(b, () => api(`${path}/reject`, { method: 'POST' }), `${name} rejected.`));
+      run(b, () => api(`${path}/reject`, { method: 'POST' }), `${name} rejected.`, 'requests-heading'));
     approve.setAttribute('aria-label', `Approve ${name}`);
     reject.setAttribute('aria-label', `Reject ${name}`);
     return el('li', { class: 'person' },

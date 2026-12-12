@@ -2,9 +2,10 @@
 import { getToken, clearToken } from './auth.js';
 
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, detail = null) {
     super(message);
     this.status = status;
+    this.detail = detail; // raw server detail; a list on 422
   }
 }
 
@@ -55,6 +56,6 @@ export async function api(path, { method = 'GET', body } = {}) {
   } catch {
     data = null;
   }
-  if (!response.ok) throw new ApiError(errorText(data, response.status), response.status);
+  if (!response.ok) throw new ApiError(errorText(data, response.status), response.status, data && data.detail);
   return data;
 }

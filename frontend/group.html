@@ -28,10 +28,10 @@
   <main id="main" class="wrap" tabindex="-1">
     <div id="messages" class="message" role="status" aria-live="polite" hidden></div>
     <p class="back"><a href="index.html">All groups</a></p>
-    <p id="group-state" class="state" hidden></p>
+    <p id="group-state" class="state" role="status" hidden></p>
     <article id="group-details" class="panel" aria-labelledby="group-title" hidden>
       <p id="group-subject" class="subject"></p>
-      <h1 id="group-title"></h1>
+      <h1 id="group-title" tabindex="-1"></h1>
       <p id="group-status" class="badge" hidden></p>
       <dl class="facts">
         <div><dt>Organiser</dt><dd id="group-organiser"></dd></div>
@@ -42,13 +42,13 @@
       <div id="group-actions" class="actions"></div>
     </article>
     <section id="requests-panel" class="panel" aria-labelledby="requests-heading" hidden>
-      <h2 id="requests-heading">Join requests</h2>
-      <p id="requests-state" class="state" hidden></p>
+      <h2 id="requests-heading" tabindex="-1">Join requests</h2>
+      <p id="requests-state" class="state" role="status" hidden></p>
       <ul id="requests-list" class="people"></ul>
     </section>
     <section id="members-panel" class="panel" aria-labelledby="members-heading" hidden>
       <h2 id="members-heading">Members</h2>
-      <p id="members-state" class="state" hidden></p>
+      <p id="members-state" class="state" role="status" hidden></p>
       <ul id="members-list" class="people"></ul>
     </section>
   </main>

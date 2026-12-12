@@ -33,6 +33,8 @@ body {
 
 main { padding-top: 1.5rem; padding-bottom: 3rem; }
 main:focus { outline: none; }
+/* Headings focused from script after an action: ring only for keyboard users. */
+[tabindex="-1"]:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0 0 0.75rem; }
 h1 { font-size: 2rem; }
@@ -120,6 +122,7 @@ input, textarea {
   font: inherit;
 }
 textarea { resize: vertical; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
 .form-buttons, .filter-buttons, .actions, .row-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 
 .filter { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; }

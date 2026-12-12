@@ -30,8 +30,10 @@ export function announce(text, kind = 'info') {
 }
 
 // Inline state line for a data area: kind is loading | empty | error.
+// The element is its own live region (alert for errors), so these are not repeated in #messages.
 export function setState(node, kind, text) {
   node.className = `state state-${kind}`;
+  node.setAttribute('role', kind === 'error' ? 'alert' : 'status');
   node.textContent = text;
   node.hidden = false;
 }
@@ -39,6 +41,18 @@ export function setState(node, kind, text) {
 export function clearState(node) {
   node.hidden = true;
   node.textContent = '';
+}
+
+// Mark the field named in a 422 detail as invalid; call with error = null to clear the form.
+export function markInvalid(form, error) {
+  for (const field of form.querySelectorAll('[aria-invalid]')) field.removeAttribute('aria-invalid');
+  const first = error && error.status === 422 && Array.isArray(error.detail) ? error.detail[0] : null;
+  const loc = first && Array.isArray(first.loc) ? first.loc : [];
+  const field = loc.length ? form.elements.namedItem(String(loc[loc.length - 1])) : null;
+  if (field instanceof HTMLElement) {
+    field.setAttribute('aria-invalid', 'true');
+    field.focus();
+  }
 }
 
 // Disable a button while its request runs.

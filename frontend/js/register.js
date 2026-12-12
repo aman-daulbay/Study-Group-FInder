@@ -1,6 +1,6 @@
 import { api } from './api.js';
 import { setToken } from './auth.js';
-import { announce, withBusy } from './ui.js';
+import { announce, markInvalid, withBusy } from './ui.js';
 
 const form = document.getElementById('register-form');
 form.addEventListener('submit', async (event) => {
@@ -9,6 +9,7 @@ form.addEventListener('submit', async (event) => {
   const email = form.email.value.trim();
   const password = form.password.value;
   announce('');
+  markInvalid(form, null);
   try {
     await withBusy(button, async () => {
       await api('/auth/register', {
@@ -22,5 +23,6 @@ form.addEventListener('submit', async (event) => {
     });
   } catch (error) {
     announce(error.message, 'error');
+    markInvalid(form, error);
   }
 });
