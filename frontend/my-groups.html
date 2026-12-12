@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My groups · Study Group Finder</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/my-groups.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Study Group Finder</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Groups</a></li>
+          <li><a href="my-groups.html" aria-current="page">My groups</a></li>
+          <li><a href="group-form.html">New group</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span id="nav-user" class="nav-user"></span>
+        <button id="logout" type="button" class="button button-link">Log out</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="messages" class="message" role="status" aria-live="polite" hidden></div>
+    <h1>My groups</h1>
+    <p id="my-state" class="state" hidden></p>
+    <div id="my-sections"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groups · Study Group Finder</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/groups.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Study Group Finder</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Groups</a></li>
+          <li><a href="my-groups.html">My groups</a></li>
+          <li><a href="group-form.html">New group</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span id="nav-user" class="nav-user"></span>
+        <button id="logout" type="button" class="button button-link">Log out</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="messages" class="message" role="status" aria-live="polite" hidden></div>
+    <h1>Study groups</h1>
+    <form id="filter-form" class="filter" role="search">
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="search" maxlength="50" placeholder="e.g. Mathematics" aria-describedby="subject-hint">
+        <p id="subject-hint" class="hint">Exact subject name; capital letters do not matter.</p>
+      </div>
+      <div class="filter-buttons">
+        <button type="submit" class="button button-primary">Filter</button>
+        <button id="clear-filter" type="button" class="button button-secondary" hidden>Show all</button>
+      </div>
+    </form>
+    <section aria-labelledby="groups-heading">
+      <h2 id="groups-heading">All groups</h2>
+      <p id="groups-state" class="state" hidden></p>
+      <ul id="groups-list" class="group-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

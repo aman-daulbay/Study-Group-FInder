@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New group · Study Group Finder</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/group-form.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Study Group Finder</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html">Groups</a></li>
+          <li><a href="my-groups.html">My groups</a></li>
+          <li><a href="group-form.html" aria-current="page">New group</a></li>
+        </ul>
+      </nav>
+      <div class="user-box">
+        <span id="nav-user" class="nav-user"></span>
+        <button id="logout" type="button" class="button button-link">Log out</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="messages" class="message" role="status" aria-live="polite" hidden></div>
+    <h1 id="form-heading">New group</h1>
+    <p id="form-state" class="state" hidden></p>
+    <form id="group-form" class="form panel" hidden>
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" required minlength="3" maxlength="100" aria-describedby="title-hint">
+        <p id="title-hint" class="hint">3 to 100 characters.</p>
+      </div>
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text" required minlength="2" maxlength="50" aria-describedby="subject-hint">
+        <p id="subject-hint" class="hint">For example Mathematics or Physics. Others find the group by this name.</p>
+      </div>
+      <div class="field">
+        <label for="description">Description <span class="optional">(optional)</span></label>
+        <textarea id="description" name="description" rows="5" maxlength="1000" aria-describedby="description-hint"></textarea>
+        <p id="description-hint" class="hint">Up to 1000 characters: when you meet, what you work on.</p>
+      </div>
+      <div class="field">
+        <label for="capacity">Seats</label>
+        <input id="capacity" name="capacity" type="number" inputmode="numeric" required min="2" max="50" step="1" value="5" aria-describedby="capacity-hint">
+        <p id="capacity-hint" class="hint">2 to 50 people, you included.</p>
+      </div>
+      <div class="form-buttons">
+        <button type="submit" class="button button-primary">Create group</button>
+        <a id="cancel-link" class="button button-secondary" href="index.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
