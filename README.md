@@ -65,7 +65,21 @@ erDiagram
 
 Membership states: no row → `pending`; `pending` → `approved` / `rejected` (organiser) or `left` (user cancels); `approved` → `left`; `left` / `rejected` → `pending` (the same row is reused). Everything else returns 409. Occupied seats = number of `approved` memberships, including the organiser's.
 
-The full API contract, permission matrix and validation rules are in [`docs/PLAN.md`](docs/PLAN.md).
+## API (prefix `/api`)
+
+| Method | Path | Who |
+|---|---|---|
+| POST | `/auth/register`, `/auth/login` | anyone |
+| GET | `/auth/me`, `/me/groups` | logged in |
+| GET / POST | `/groups?subject=`, `/groups` | logged in |
+| GET | `/groups/{id}` | logged in |
+| PATCH / DELETE | `/groups/{id}` | organiser |
+| POST | `/groups/{id}/join`, `/groups/{id}/leave` | logged in (organiser cannot leave) |
+| GET | `/groups/{id}/members` | organiser and approved members |
+| GET | `/groups/{id}/requests` | organiser |
+| POST | `/groups/{id}/requests/{membership_id}/approve`, `.../reject` | organiser |
+
+Status codes: 201 created, 204 no content, 401 not logged in, 403 not allowed, 404 not found, 409 business rule conflict (full group, duplicate request, invalid transition), 422 invalid input. Errors are `{"detail": "..."}`. Full interactive docs at `/docs` when the app runs.
 
 ## Project structure
 
@@ -83,7 +97,6 @@ backend/
   tests/        pytest suite
 frontend/       HTML pages, css/, js/
 docker/         init script that creates the test database
-docs/           PLAN.md, DEFENCE_GUIDE.md, GITLAB_WORKFLOW.md, SLIDES.md
 ```
 
 ## Setup
@@ -166,8 +179,6 @@ Covered: registration, login, 401 without token, group creation, 403 on another 
 - Known limitation: no login rate limiting.
 
 ## Team and contribution
-
-Branch and merge request plan: [`docs/GITLAB_WORKFLOW.md`](docs/GITLAB_WORKFLOW.md).
 
 | Member | Role | Main work (files / features) | Merge requests | Share |
 |---|---|---|---|---|
