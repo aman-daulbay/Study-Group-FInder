@@ -10,7 +10,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="wrap wrap-wide header-inner">
       <a class="brand" href="index.html">Study Group Finder</a>
       <nav aria-label="Main">
         <ul class="nav-list">
@@ -25,24 +25,30 @@
       </div>
     </div>
   </header>
-  <main id="main" class="wrap" tabindex="-1">
+  <main id="main" class="wrap wrap-wide" tabindex="-1">
     <div id="messages" class="message" role="status" aria-live="polite" hidden></div>
-    <h1>Study groups</h1>
-    <form id="filter-form" class="filter" role="search">
+    <div class="page-head">
+      <h1>Study groups</h1>
+      <p>Find a group for your subject and ask to join.</p>
+    </div>
+    <form id="filter-form" class="filter" role="search" aria-label="Filter groups">
       <div class="field">
         <label for="subject">Subject</label>
         <input id="subject" name="subject" type="search" maxlength="50" placeholder="e.g. Mathematics" aria-describedby="subject-hint">
-        <p id="subject-hint" class="hint">Exact subject name; capital letters do not matter.</p>
       </div>
       <div class="filter-buttons">
         <button type="submit" class="button button-primary">Filter</button>
         <button id="clear-filter" type="button" class="button button-secondary" hidden>Show all</button>
       </div>
+      <p id="subject-hint" class="hint">Type the exact subject name. Capital letters do not matter.</p>
     </form>
     <section aria-labelledby="groups-heading">
-      <h2 id="groups-heading">All groups</h2>
-      <p id="groups-state" class="state" role="status" hidden></p>
-      <ul id="groups-list" class="group-list"></ul>
+      <div class="list-head">
+        <h2 id="groups-heading">All groups</h2>
+        <p id="groups-count" class="list-count"></p>
+      </div>
+      <div id="groups-state" role="status"></div>
+      <ul id="groups-list" class="card-grid"></ul>
     </section>
   </main>
 </body>
