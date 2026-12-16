@@ -153,10 +153,10 @@ Roll back with `.venv/bin/alembic downgrade base`. Demo accounts: `alice@example
 
 ```bash
 cd backend
-.venv/bin/uvicorn app.main:app --port 8000
+.venv/bin/uvicorn app.main:app --port 8001
 ```
 
-Open <http://127.0.0.1:8000/>. Interactive API docs: <http://127.0.0.1:8000/docs>.
+Open <http://127.0.0.1:8001/>. Interactive API docs: <http://127.0.0.1:8001/docs>.
 
 ## Tests
 
