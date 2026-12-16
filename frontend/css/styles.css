@@ -239,7 +239,6 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
   flex-direction: column;
   background: var(--card);
   border: 1px solid var(--card-border);
-  border-radius: var(--radius);
   border-radius: 2px;
   box-shadow: var(--shadow);
   padding: 20px;

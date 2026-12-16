@@ -29,12 +29,12 @@ function action(group) {
   if (group.is_organiser) {
     return el('div', { class: 'card-action' },
       el('a', { class: 'button button-secondary', href: `group.html?id=${id}`, text: 'Manage group',
-        'aria-label': `Manage ${group.title}` }));
+        'aria-label': `Manage group ${group.title}` }));
   }
   if (group.my_status === 'approved') {
     return el('div', { class: 'card-action' },
       el('button', { type: 'button', class: 'button button-secondary', text: 'Leave group',
-        'aria-label': `Leave ${group.title}`, 'data-action': 'leave', 'data-id': group.id }));
+        'aria-label': `Leave group ${group.title}`, 'data-action': 'leave', 'data-id': group.id }));
   }
   if (group.my_status === 'pending') {
     return el('div', { class: 'card-action' },
@@ -141,6 +141,8 @@ if (requireAuth()) {
       const retry = el('button', { type: 'button', class: 'button button-secondary', text: 'Try again' });
       retry.addEventListener('click', () => load(currentSubject));
       showBlock('error', 'Could not load groups.', error.message, retry);
+      // The clicked card button is gone; keep keyboard focus on the page.
+      if (focusId != null) retry.focus();
     } finally {
       list.removeAttribute('aria-busy');
     }

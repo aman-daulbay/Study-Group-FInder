@@ -167,7 +167,7 @@ cd backend
 .venv/bin/pytest -v
 ```
 
-Covered: registration, login, 401 without token, group creation, 403 on another user's group, 422 invalid input, duplicate join, approve into a full group, two concurrent approvals for the last seat (real parallel sessions), rejoin after leaving, capacity below member count, a membership id from another group, organiser cannot leave, no password hashes or other users' emails in responses.
+Covered: registration, login, 401 without token, group creation, 403 on another user's group, 422 invalid input, duplicate join, approve into a full group, two concurrent approvals for the last seat (real parallel sessions), rejoin after leaving, capacity below member count, a membership id from another group, organiser cannot leave, no password hashes or other users' emails in responses, database constraints (UNIQUE, CHECK, ON DELETE CASCADE).
 
 ## Security notes
 
