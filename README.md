@@ -182,15 +182,15 @@ Covered: registration, login, 401 without token, group creation, 403 on another 
 
 | Member | Role | Main work (files / features) | Merge requests | Share |
 |---|---|---|---|---|
-| _Name 1_ | Database and migrations | | | |
-| _Name 2_ | Backend and API tests | | | |
-| _Name 3_ | Pages and styles | | | |
-| _Name 4_ | API integration, auth, UI states, README | | | |
+| Aman | Database and migrations | Models, constraints, Alembic migration, seed, DB constraint tests (`backend/app/models`, `backend/alembic`, `backend/scripts`, `backend/tests/test_db_constraints.py`). Also integrated and committed the whole shared codebase: every commit in `main` is his | — (direct commits to `main`) | |
+| Anelya | Backend and API tests | Responsible for: FastAPI routers, services and business rules (`backend/app/routers`, `backend/app/services`), API tests (`test_auth.py`, `test_groups.py`, `test_memberships.py`) | — | |
+| Arnur | Pages and styles | Built his own frontend version (layout, six HTML pages, mobile-first styles, `render.js` DOM helpers) on branch `feature/frontend-ui`. It was written against a different code base and was not merged into `main` | — | |
+| Muhamedzhan | API integration, auth, UI states, README | Responsible for: fetch wrapper and JWT handling (`frontend/js/api.js`, `auth.js`), loading / empty / error states, README | — | |
 
 ## AI use statement
 
 This project was developed with substantial help from an AI coding assistant (Claude Code, model Claude Opus 5.5). We gave it the course handbook and our own project requirements. It produced the plan, the API contract, most of the code, the tests and the documentation, working as several role-based agents (architect, database, backend, frontend, tester, security reviewer, examiner). It also ran the tests, a security review and a browser check.
 
-What the team did: _fill in honestly — e.g. who reviewed which part, what you changed yourselves, what you tested by hand._
+What the team did: roles were split as in the table above. The code in `main` was written and integrated by Aman with the AI assistant; Aman reviewed it, ran it and tested it by hand in the browser.
 
-Every team member has read, run and tested the code of the whole request path and can explain it at the defence. No secrets or personal data were shared with the AI tool; all demo data is fictional.
+Aman has read, run and tested the code of the whole request path and can explain it at the defence. No secrets or personal data were shared with the AI tool; all demo data is fictional.
